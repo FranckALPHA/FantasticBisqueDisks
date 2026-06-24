@@ -40,9 +40,9 @@ export const Desktop = (): JSX.Element => {
                     ? "relative mx-auto w-full max-w-[66%]"
                     : "relative w-full"
                 }
-                aria-label=
+                aria-label={section.id}
               >
-{section.component}
+                {section.component}
               </section>
 );
           })}

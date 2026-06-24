@@ -4,11 +4,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "NODE_ENV=development tsx server/index.ts",
-    "build": "tsx script/build.ts",
+    "preinstall": "node scripts/clean-nested.mjs",
+    "dev": "NODE_ENV=development node node_modules/tsx/dist/cli.mjs server/index.ts",
+    "build": "node node_modules/tsx/dist/cli.mjs script/build.ts",
     "start": "NODE_ENV=production node dist/index.cjs",
-    "check": "tsc",
-    "db:push": "drizzle-kit push"
+    "check": "node node_modules/typescript/bin/tsc",
+    "db:push": "node node_modules/drizzle-kit/bin.cjs push"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -51,6 +52,7 @@
     "embla-carousel-react": "^8.6.0",
     "express": "^5.0.1",
     "express-session": "^1.18.1",
+    "fdir": "^6.5.0",
     "framer-motion": "^11.13.1",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.453.0",

@@ -1,0 +1,1 @@
+- [Figma import corrupted node_modules](figma-import-node-modules.md) — Figma exports include a nested/corrupted node_modules that breaks npm install with ENOTEMPTY; fix by clearing + fresh install after manually removing nested dirs.
